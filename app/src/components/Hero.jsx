@@ -2,110 +2,166 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform
-} from "motion/react";
+import MaskedHeading from "@/components/MaskedHeading";
+import { DiaTextReveal } from "@/components/ui/dia-text-reveal";
+import { SplittingText } from "@animate-ui/react/primitives/texts/splitting";
 
-import heroImage from "../assets/halden-hero.webp";
-import { usePrefersReducedMotion } from "../useReducedMotion.js";
-
-const easeOut = [0.22, 1, 0.36, 1];
+import { gsap, useGSAP } from "../gsap.js";
+import { heroCaption, heroImage, heroReferenceCoord } from "../content.js";
 
 export default function Hero() {
-  const heroRef = useRef(null);
-  const reduceMotion = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"]
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 48]);
-  const smoothY = useSpring(y, { stiffness: 120, damping: 28, mass: 0.3 });
+  const ref = useRef(null);
 
-  const handleTilt = (event) => {
-    if (
-      reduceMotion ||
-      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    ) {
-      return;
-    }
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    event.currentTarget.style.setProperty("--tilt-y", `${(x * 4).toFixed(2)}deg`);
-    event.currentTarget.style.setProperty("--tilt-x", `${(-y * 4).toFixed(2)}deg`);
-  };
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        tl.fromTo(
+          ".hero-plate",
+          { clipPath: "inset(0 0 100% 0)" },
+          { clipPath: "inset(0 0 0% 0)", duration: 1.8 },
+          0
+        )
+          .fromTo(
+            ".hero-img",
+            { scale: 1.06 },
+            { scale: 1, duration: 1.8 },
+            0
+          )
+          .fromTo(
+            ".scroll-cue-line",
+            { scaleY: 0 },
+            { scaleY: 1, duration: 1.1 },
+            0.4
+          );
 
-  const resetTilt = (event) => {
-    event.currentTarget.style.setProperty("--tilt-y", "0deg");
-    event.currentTarget.style.setProperty("--tilt-x", "0deg");
-  };
+        gsap.fromTo(
+          ".hero-parallax",
+          { yPercent: -4 },
+          {
+            yPercent: 4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".hero-art",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true
+            }
+          }
+        );
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(".hero-plate", { clipPath: "none" });
+        gsap.set(".hero-img", { scale: 1 });
+        gsap.set(".scroll-cue-line", { scaleY: 1 });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: ref }
+  );
 
   return (
-    <section className="hero" id="top" aria-labelledby="heroTitle" ref={heroRef}>
-      <div className="hero-copy">
-        <motion.p
-          className="eyebrow"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: easeOut }}
-        >
-          Est. 2014 <span aria-hidden="true">·</span> Oslo, Norway
-        </motion.p>
-        <motion.h1
+    <section className="hero" id="top" aria-labelledby="heroTitle" ref={ref}>
+      <div className="hero-top">
+        <p className="hero-est">
+          <DiaTextReveal
+            text="Est. 2014, Oslo, Norway"
+            colors={["#b9ad97", "#8a7a62", "#d8cfbe"]}
+            textColor="var(--muted)"
+            duration={1.4}
+            startOnView={false}
+            className="dia-est"
+          />
+        </p>
+
+        <MaskedHeading
+          tag="h1"
           id="heroTitle"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.08, ease: easeOut }}
-        >
-          Buildings that hold their <em>silence.</em>
-        </motion.h1>
-        <motion.p
-          className="lede"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.16, ease: easeOut }}
-        >
-          We design houses, churches and small public buildings in wood, stone and light. Seven people, one studio, and a preference for doing less — carefully.
-        </motion.p>
-        <motion.div
-          className="hero-foot"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.24, ease: easeOut }}
-        >
-          <a className="arrow-link" href="#work">Selected works <span aria-hidden="true">↓</span></a>
-          <p className="meta">58°09′N 8°01′E</p>
-        </motion.div>
+          aria-label="Buildings that hold their silence."
+          text="Buildings that hold their silence."
+          src={heroImage.src}
+          mediaType="image"
+          fillScale={1.22}
+          parallax={16}
+          drift={8}
+          brightness={0.72}
+          saturation={0.72}
+          tint="#8a7a62"
+          outline
+          outlineColor="var(--ink)"
+          outlineWidth={0.7}
+          reveal="rise"
+          duration={1.1}
+          stagger={0.16}
+          trigger="mount"
+          align="left"
+          weight={400}
+          tracking={-0.03}
+          lineHeight={1.02}
+          textScale={0.115}
+          className="hero-headline"
+        />
       </div>
 
-      <motion.figure
-        className="hero-art"
-        style={{ y: reduceMotion ? 0 : smoothY }}
-      >
-        <motion.div
-          className="plate"
-          initial={{ clipPath: "inset(0 0 100% 0)" }}
-          animate={{ clipPath: "inset(0 0 0% 0)" }}
-          transition={{ duration: 1.05, ease: easeOut }}
-          onPointerMove={handleTilt}
-          onPointerLeave={resetTilt}
-        >
-          <Image
-            src={heroImage}
-            alt="A modern church with pale angular walls and a tall slender spire against a blue sky."
-            width={1200}
-            height={1500}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
+      <div className="hero-intro">
+        <p className="lede">
+          <DiaTextReveal
+            text="We design houses, churches and small public buildings in wood, stone and light. Seven people, one studio, and a preference for doing less — carefully."
+            colors={["#b9ad97", "#8a7a62", "#d8cfbe"]}
+            textColor="var(--ink-soft)"
+            duration={1.8}
+            delay={0.2}
+            startOnView={false}
+            className="dia-lede"
           />
-        </motion.div>
-        <figcaption>Church in Voise, 2019. Reference photograph by Truls Brubakken.</figcaption>
-      </motion.figure>
+        </p>
+
+        <a
+          className="scroll-cue"
+          href="#work"
+          aria-label="Go to the selected works index"
+        >
+          <span className="scroll-cue-line" aria-hidden="true" />
+          <SplittingText
+            text="Index"
+            type="chars"
+            initial={{ y: 10, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            stagger={0.04}
+            delay={700}
+            className="scroll-cue-label"
+          />
+        </a>
+      </div>
+
+      <figure className="hero-art">
+        <div className="hero-plate">
+          <div className="hero-parallax">
+            <div className="hero-img">
+              <Image
+                src={heroImage}
+                alt="A modern church with pale angular walls and a tall slender spire against a blue sky."
+                width={1600}
+                height={1000}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+        <figcaption className="hero-caption">
+          <span>{heroCaption}</span>
+          <span className="hero-coords">
+            Reference coordinate {heroReferenceCoord}
+          </span>
+        </figcaption>
+      </figure>
     </section>
   );
 }
