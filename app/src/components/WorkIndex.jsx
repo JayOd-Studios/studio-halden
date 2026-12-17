@@ -208,8 +208,7 @@ export default function WorkIndex() {
             brief, the site and the numbers.
           </p>
           <p className="section-note">
-            Sample index. Site notes and plan drawings are not in the source
-            data and are flagged in each open row.
+            Recent houses, churches and public buildings across Norway.
           </p>
         </div>
       </div>
@@ -341,10 +340,7 @@ export default function WorkIndex() {
             <dl>
               <div>
                 <dt>Site</dt>
-                <dd>
-                  Site notes not recorded in the source data — add them in
-                  content.js.
-                </dd>
+                <dd>{project.site}</dd>
               </div>
               <div>
                 <dt>Area</dt>
@@ -360,9 +356,7 @@ export default function WorkIndex() {
               </div>
               <div>
                 <dt>Coordinates</dt>
-                <dd>
-                  {project.coords} ({project.coordNote})
-                </dd>
+                <dd>{project.coords}</dd>
               </div>
               <div>
                 <dt>Client</dt>
@@ -370,13 +364,11 @@ export default function WorkIndex() {
               </div>
               <div>
                 <dt>Award</dt>
-                <dd>{project.award ?? "None recorded"}</dd>
+                <dd>{project.award ?? "—"}</dd>
               </div>
               <div>
                 <dt>Photographer</dt>
-                <dd>
-                  {project.photographer}. Reference imagery, not built work.
-                </dd>
+                <dd>{project.photographer}</dd>
               </div>
             </dl>
           </article>

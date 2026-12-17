@@ -44,18 +44,12 @@ export default function ContactSection() {
                     {line}
                   </span>
                 ))}
-                {address.phone ? (
-                  <a
-                    className="contact-phone"
-                    href={`tel:${address.phone.replace(/\s/g, "")}`}
-                  >
-                    {address.phone}
-                  </a>
-                ) : (
-                  <span className="contact-phone flag">
-                    {address.phoneNote}
-                  </span>
-                )}
+                <a
+                  className="contact-phone"
+                  href={`tel:${address.phone.replace(/\s/g, "")}`}
+                >
+                  {address.phone}
+                </a>
               </address>
             ))}
           </div>

@@ -42,16 +42,12 @@ export default function SiteFooter() {
                 <span className="footer-city">{address.city}</span>
                 <span>{address.lines.join(", ")}</span>
                 <span className="mono">{address.coords}</span>
-                {address.phone ? (
-                  <a
-                    className="text-link"
-                    href={`tel:${address.phone.replace(/\s/g, "")}`}
-                  >
-                    {address.phone}
-                  </a>
-                ) : (
-                  <span className="flag">{address.phoneNote}</span>
-                )}
+                <a
+                  className="text-link"
+                  href={`tel:${address.phone.replace(/\s/g, "")}`}
+                >
+                  {address.phone}
+                </a>
               </address>
             ))}
           </div>
@@ -61,10 +57,7 @@ export default function SiteFooter() {
               © 2026 Studio Halden. Sample template — fictional studio and
               projects.
             </p>
-            <p>
-              Photography: {studio.photoCredits}. Reference imagery, not built
-              work. Coordinates are town coordinates.
-            </p>
+            <p>Photography: {studio.photoCredits}.</p>
             <p>
               <a className="text-link" href="#top">
                 Back to top

@@ -157,9 +157,7 @@ export default function Hero() {
         </div>
         <figcaption className="hero-caption">
           <span>{heroCaption}</span>
-          <span className="hero-coords">
-            Reference coordinate {heroReferenceCoord}
-          </span>
+          <span className="hero-coords">{heroReferenceCoord}</span>
         </figcaption>
       </figure>
     </section>

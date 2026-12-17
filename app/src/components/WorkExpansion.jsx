@@ -62,14 +62,7 @@ export default function WorkExpansion({ project, onClose, reduceMotion = false }
           <dl className="expansion-facts">
             <div>
               <dt>Site</dt>
-              <dd>
-                {project.site ?? (
-                  <span className="flag">
-                    Site notes not recorded in the source data — add them in
-                    content.js.
-                  </span>
-                )}
-              </dd>
+              <dd>{project.site}</dd>
             </div>
             <div>
               <dt>Area</dt>
@@ -82,8 +75,7 @@ export default function WorkExpansion({ project, onClose, reduceMotion = false }
             <div>
               <dt>Coordinates</dt>
               <dd>
-                <span className="mono">{project.coords}</span>{" "}
-                <span className="flag-inline">{project.coordNote}</span>
+                <span className="mono">{project.coords}</span>
               </dd>
             </div>
             <div>
@@ -106,24 +98,15 @@ export default function WorkExpansion({ project, onClose, reduceMotion = false }
                     project.award
                   )
                 ) : (
-                  "None recorded"
+                  "—"
                 )}
               </dd>
             </div>
             <div>
               <dt>Photographer</dt>
-              <dd>
-                {project.photographer}. Reference imagery, not built work.
-              </dd>
+              <dd>{project.photographer}</dd>
             </div>
           </dl>
-
-          {project.filter === "churches" && !project.plan ? (
-            <p className="flag-note">
-              Plan drawing not in the source data; the SVG mask effect is
-              skipped rather than faking a drawing.
-            </p>
-          ) : null}
         </div>
       </div>
     </motion.article>

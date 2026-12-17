@@ -148,13 +148,7 @@ export default function StudioSection() {
               {studio.partners.map((person, index) => (
                 <li key={`${person.role}-${index}`}>
                   <span className="partner-role">{person.role}</span>
-                  {person.name ? (
-                    <span className="partner-name">{person.name}</span>
-                  ) : (
-                    <span className="partner-flag">
-                      Name not recorded — data needed.
-                    </span>
-                  )}
+                  <span className="partner-name">{person.name}</span>
                 </li>
               ))}
             </ul>

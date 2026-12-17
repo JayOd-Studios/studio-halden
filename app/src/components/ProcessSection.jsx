@@ -52,14 +52,9 @@ export default function ProcessSection() {
         <SectionHeading id="processTitle" text="Four stages, in order." />
         <div className="process-intro">
           <p className="lede">
-            No stage is skipped. The site is walked before anything is drawn,
+            Every stage matters. The site is walked before anything is drawn,
             and the drawing is not finished until it has been built once in
             cardboard.
-          </p>
-          <p className="section-note">
-            TracingBeam is used here instead of ScrollStack: the four stages
-            have no real model photography to carry stacked cards. ScrollStack
-            is installed but not used.
           </p>
         </div>
       </div>
@@ -77,11 +72,6 @@ export default function ProcessSection() {
           ))}
         </ol>
       </TracingBeam>
-
-      <p className="section-note process-foot">
-        Stage notes are sample copy. Process photography and model/built photo
-        pairs are not in the source data; Aceternity Compare is skipped.
-      </p>
     </section>
   );
 }
