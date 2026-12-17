@@ -1,0 +1,4 @@
+:HL["/studio-halden/_next/static/chunks/07wma_pu2oh97.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"3hzdBJ341byOC3G1AKr7K","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
